@@ -1,6 +1,6 @@
 {
   "name": "redis-streams-broker",
-  "version": "2.0.0",
+  "version": "0.0.16",
   "description": "This package is a broker to redis stream data type, This package provides guaranteed message delivery feature with acknowledgement. Works with ioredis and node-redis v4+ clients.",
   "main": "index.js",
   "types": "index.d.ts",
