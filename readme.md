@@ -21,11 +21,16 @@ This package is based on [redis stream](https://github.com/LRagji/redis-streams-
 
 Pass a connected node-redis client or cluster directly; the broker detects it and wraps it in an internal adapter. The adapter sends raw commands so replies match ioredis, routes cluster commands by stream key, loads Lua scripts on every master (falling back from `EVALSHA` to `EVAL` after a script-cache flush) and re-sends idempotent commands when the socket drops (never `XADD`/`EVAL`). It does not mutate, re-authenticate or close your client: connection management, authentication and shutdown stay with the application.
 
+With node-redis v6, RESP3 is the default. Choose the protocol in the node-redis client options; the broker accepts either and normalizes RESP3 stream-read replies internally. For RESP2, set `RESP: 2`:
+
 ```javascript
 const { createClient } = require("redis");
 const { StreamChannelBroker } = require("redis-streams-broker");
 
-const redisClient = createClient({ url: "redis://127.0.0.1:6379" });
+const redisClient = createClient({
+  url: "redis://127.0.0.1:6379",
+  RESP: 2, // Use RESP: 3 for RESP3; node-redis v6 defaults to RESP3.
+});
 await redisClient.connect();
 const broker = new StreamChannelBroker(redisClient, "Queue");
 ```
